@@ -1,170 +1,161 @@
-@@ -1 +1,345 @@
-# robolab-web
+# RoboLab Web
 
-# 🤖 RoboLab Web — Interactive Robotics Analysis Studio
+**An interactive, browser-based studio for robot modelling, kinematics, dynamics, trajectory planning, and simulation.**
 
-### A browser-based platform for robot modelling, kinematics, dynamics, trajectory planning, and simulation.
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_RoboLab-blue?style=for-the-badge)](https://batharva.github.io/robolab-web/)
+![Platform](https://img.shields.io/badge/Platform-Web_Browser-green?style=for-the-badge)
+![JavaScript](https://img.shields.io/badge/JavaScript-Client--Side-yellow?style=for-the-badge)
+![Three.js](https://img.shields.io/badge/3D-Three.js-black?style=for-the-badge)
 
-<p align="center">
-  <a href="https://batharva.github.io/robolab-web/">
-    <img src="https://img.shields.io/badge/🚀_Live_Demo-Launch_RoboLab-blue?style=for-the-badge" alt="Live Demo">
-  </a>
-  <img src="https://img.shields.io/badge/Platform-Web%20Browser-green?style=for-the-badge" alt="Platform">
-  <img src="https://img.shields.io/badge/JavaScript-Client--Side-yellow?style=for-the-badge" alt="JavaScript">
-  <img src="https://img.shields.io/badge/3D-Three.js-black?style=for-the-badge" alt="Three.js">
-</p>
-
-<p align="center">
-  <b><a href="https://batharva.github.io/robolab-web/">🌐 Open Live Application</a></b>
-</p>
-
-RoboLab Web is an interactive robotics analysis and educational simulation tool that brings core robotics mathematics to your browser.
-
-Build robot manipulators, explore Denavit–Hartenberg (DH) parameters, calculate forward and inverse kinematics, analyze Jacobians, simulate robot dynamics, plan trajectories, and visualize robot workspaces using interactive 3D graphics and graphs.
-
-The application runs entirely on the client side and can be deployed as a static website using GitHub Pages.
+**[Open the live application](https://batharva.github.io/robolab-web/)**
 
 ---
 
-## ✨ Features
+## Overview
 
-### 🦾 1. Robot Builder
-- Create robot manipulators with 1–12 joints.
-- Configure revolute and prismatic joints.
-- Edit DH parameters, joint limits, mass, center of mass, and inertia.
-- Add, remove, duplicate, rename, and modify joints.
-- Explore four example robot configurations.
-- Save and restore robot configurations using browser storage.
+RoboLab Web brings the core mathematics of robot manipulation into the browser. Build a manipulator, edit its Denavit–Hartenberg (DH) parameters, solve forward and inverse kinematics, analyse Jacobians, simulate dynamics, plan trajectories, and explore the reachable workspace, all with interactive 3D graphics and plots.
 
-### 📐 2. Denavit–Hartenberg Parameters
-- Interactive classical DH parameter table.
-- Calculate individual link transformation matrices.
-- Compute cumulative homogeneous transformations.
-- Visualize robot coordinate frames.
-- Export DH parameters to CSV.
+The app runs entirely on the client side. There is no backend, account, or API key, and it can be hosted as a static site on GitHub Pages.
 
-Classical DH transformation:
+It is intended for **education, numerical experimentation, and robotics analysis**. It is not suitable for safety-critical control of physical robots.
 
-\[
-{}^{i-1}T_i=R_z(\theta_i)T_z(d_i)T_x(a_i)R_x(\alpha_i)
-\]
+---
 
-### 🎯 3. Forward Kinematics (FK)
-- Calculate end-effector position and orientation.
-- Display the complete 4 × 4 homogeneous transformation matrix.
-- Inspect the 3 × 3 rotation matrix.
-- Calculate ZYX Euler angles.
-- Check rotation-matrix orthonormality.
-- View calculation steps and compare results with analytical reference solutions.
+## Features
 
-### 🔄 4. Inverse Kinematics (IK)
-- Calculate joint configurations for a desired end-effector target.
-- Solve position-only and full-pose inverse kinematics.
-- Damped least-squares numerical solver with adaptive damping.
-- Joint-limit handling and multi-start solving.
-- Analytical two-link planar IK with elbow-up and elbow-down solutions.
-- Animate the robot toward a solution.
-- Set IK targets interactively in the 3D viewport.
-- Report convergence failures and unreachable targets.
+### Robot Builder
+- Create manipulators with 1–12 revolute or prismatic joints.
+- Edit DH parameters, joint limits, mass, centre of mass, and inertia.
+- Add, remove, duplicate, and rename joints.
+- Start from four built-in example robots.
+- Save and restore configurations using browser storage.
 
-### 🔢 5. Jacobian Analysis
-- Calculate the geometric Jacobian in the base frame.
-- Analyze singular values and condition number.
-- Evaluate manipulability and detect singular configurations.
-- Validate Jacobian calculations using finite differences.
-- Map joint velocities to end-effector velocities.
-- Solve inverse-velocity kinematics using damping.
+### Denavit–Hartenberg Parameters
+- Interactive classical DH table.
+- Per-link and cumulative homogeneous transformation matrices.
+- 3D visualisation of link coordinate frames.
+- CSV export of DH parameters.
 
-### 📈 6. Trajectory Planning
-- Cubic and quintic joint-space trajectories.
-- Configurable position, velocity, and acceleration boundary conditions.
-- Cartesian straight-line trajectories using inverse kinematics.
+The classical DH link transformation is:
+
+$$
+{}^{i-1}T_i = R_z(\theta_i)\,T_z(d_i)\,T_x(a_i)\,R_x(\alpha_i)
+$$
+
+### Forward Kinematics
+- End-effector position and orientation.
+- Full 4 × 4 homogeneous transformation and its 3 × 3 rotation matrix.
+- ZYX Euler angles.
+- Rotation-matrix orthonormality check.
+- Step-by-step calculation view, with comparison against analytical reference solutions.
+
+### Inverse Kinematics
+- Position-only and full-pose solving.
+- Damped least-squares numerical solver with adaptive damping, joint-limit handling, and multi-start.
+- Analytical two-link planar solver with elbow-up and elbow-down solutions.
+- Animated motion toward the solution.
+- Click-to-set targets in the 3D viewport.
+- Clear reporting of convergence failures and unreachable targets.
+
+### Jacobian Analysis
+- Geometric Jacobian in the base frame.
+- Singular values, condition number, manipulability, and singularity detection.
+- Finite-difference validation of the Jacobian.
+- Joint-to-end-effector velocity mapping and damped inverse-velocity kinematics.
+
+### Trajectory Planning
+- Cubic and quintic joint-space trajectories with configurable position, velocity, and acceleration boundary conditions.
+- Cartesian straight-line trajectories solved with inverse kinematics.
 - Joint-limit warnings and failed-sample reporting.
-- Playback controls, scrubbing, looping, and adjustable speed.
-- End-effector path visualization and motion trails.
-- Position, velocity, and acceleration plots.
+- Playback with scrubbing, looping, and adjustable speed.
+- End-effector path, motion trails, and position/velocity/acceleration plots.
 
-### ⚙️ 7. Robot Dynamics
-Analyze the manipulator equation of motion:
+### Robot Dynamics
+Analyse the manipulator equation of motion:
 
-\[
-\tau=M(q)\ddot q+C(q,\dot q)\dot q+g(q)
-\]
+$$
+\tau = M(q)\,\ddot{q} + C(q,\dot{q})\,\dot{q} + g(q)
+$$
 
-Capabilities include:
-- Joint-space mass matrix \(M(q)\).
-- Coriolis and centrifugal terms.
-- Gravity torque calculations.
-- Individual torque-term breakdown.
+- Mass matrix $M(q)$, Coriolis and centrifugal terms, and gravity torques.
+- Breakdown of individual torque contributions.
 - Forward-dynamics simulation using fourth-order Runge–Kutta (RK4).
 - Torque plots along trajectories.
-- Configurable link masses, centers of mass, and inertia properties.
 
-### 🌐 8. Workspace Analysis
-- Random sampling of robot configurations.
-- Interactive 3D workspace point cloud.
-- Workspace bounds and bounding boxes.
+### Workspace Analysis
+- Random configuration sampling (cancellable).
+- Interactive 3D point cloud with selectable colour modes.
+- Workspace bounds and bounding box.
 - XY, XZ, and YZ projections.
-- Configurable visualization color modes.
-- Cancellable workspace sampling.
 
-### 📊 9. Interactive Graphs
-Visualize and analyze:
+### Interactive Graphs
 - Joint position, velocity, acceleration, and torque.
-- End-effector X, Y, and Z coordinates.
-- End-effector path projections.
-- Inverse-kinematics error history.
-- Workspace projections.
+- End-effector X, Y, Z coordinates and path projections.
+- IK error history and workspace projections.
+- Zoom, pan, hover inspection, legend toggling, and CSV export.
 
-Graph controls include zoom, pan, hover inspection, legend toggling, and CSV export.
-
-### 📚 10. Learning Tools
+### Learning Tools
 - Guided application tour.
-- Five worked robotics examples.
-- Forward- and inverse-kinematics exercises.
-- Robotics concepts and DH diagrams.
-- Interactive glossary.
+- Five worked examples and forward/inverse-kinematics exercises.
+- Robotics concept pages, DH diagrams, and an interactive glossary.
 - In-browser mathematical self-tests.
 
-### 💾 11. Projects and Export
-- Save and open projects as JSON.
-- Validate imported project data.
-- Automatically restore the previous session.
-- Export graph and calculation data as CSV.
-- Generate printable HTML reports.
-- Store configurations in browser storage.
+### Projects and Export
+- Save and open projects as JSON, with validation of imported data.
+- Automatic restoration of the previous session.
+- CSV export of graph and calculation data.
+- Printable HTML reports.
 
 ---
 
-## 🛠️ Technology Stack
+## Getting Started
 
-| Technology | Purpose |
+### Use the live application
+
+Open **[batharva.github.io/robolab-web](https://batharva.github.io/robolab-web/)**. No installation is required.
+
+### Run locally
+
+```bash
+git clone https://github.com/batharva/robolab-web.git
+cd robolab-web
+```
+
+Then open `index.html` in a modern web browser.
+
+> Three.js is loaded from a CDN, so an internet connection is needed for the 3D view.
+
+### Deploy on GitHub Pages
+
+1. Push `index.html` and the other project files to your repository.
+2. Go to **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**.
+4. Select the `main` branch and the `/ (root)` folder, then click **Save**.
+5. Wait for deployment, then open your GitHub Pages URL.
+
+---
+
+## Conventions
+
+| Item | Convention |
 |---|---|
-| HTML5 | Application structure |
-| CSS3 | Interface design and styling |
-| JavaScript | Robotics calculations and application logic |
-| Three.js | Interactive 3D visualization |
-| Python | Development-time source generation and testing |
-| Node.js | Automated JavaScript tests |
-| NumPy | Independent numerical verification |
-| GitHub Pages | Static website hosting |
-
-**Architecture:** Client-side web application. No backend, account, API key, or build step is required for normal deployment.
-
-Three.js is loaded from a CDN, so an internet connection is required to load the 3D visualization library.
+| Internal length unit | Metres |
+| Internal angle unit | Radians |
+| DH table and UI angles | Degrees |
+| World frame | Z-up |
+| DH convention | Classical DH (modified DH is not implemented) |
+| Euler angles | ZYX, with $R = R_z(\text{yaw})\,R_y(\text{pitch})\,R_x(\text{roll})$ |
 
 ---
 
-## 🧮 Robotics Mathematics
+## Mathematical Methods
 
-RoboLab Web implements core mathematical techniques used in robot manipulation and analysis.
-
-| Concept | Application |
+| Concept | Used for |
 |---|---|
 | Homogeneous transformations | Link poses and end-effector position |
-| Rotation matrices | Three-dimensional orientation |
-| Forward kinematics | Joint coordinates to end-effector pose |
-| Inverse kinematics | Desired pose to joint coordinates |
+| Rotation matrices | 3D orientation |
+| Forward kinematics | Joint coordinates → end-effector pose |
+| Inverse kinematics | Desired pose → joint coordinates |
 | Geometric Jacobian | Joint and end-effector velocity relationships |
 | Singular-value analysis | Singularity and manipulability assessment |
 | Cubic and quintic polynomials | Smooth trajectory generation |
@@ -172,50 +163,35 @@ RoboLab Web implements core mathematical techniques used in robot manipulation a
 | Christoffel symbols | Coriolis and centrifugal terms |
 | RK4 integration | Forward-dynamics simulation |
 
-### Coordinate and Unit Conventions
-
-- Internal length units: metres.
-- Internal angular units: radians.
-- DH table and UI angles: degrees.
-- World coordinate system: Z-up.
-- DH convention: classical DH; modified DH is not implemented.
-- Euler angle convention: ZYX, with \(R=R_z(\text{yaw})R_y(\text{pitch})R_x(\text{roll})\).
-
 ---
 
-## 🧪 Testing and Validation
+## Testing and Validation
 
-The project includes automated mathematical tests, worked examples, and independent numerical verification.
-
-Validation covers:
+Automated tests, worked examples, and independent numerical checks cover:
 
 - DH transformation identities.
 - Rotation-matrix orthonormality and determinant.
 - Forward kinematics against analytical solutions.
 - Analytical and numerical inverse kinematics.
-- Jacobian calculations against finite differences.
+- Jacobians against finite differences.
 - Cubic and quintic trajectory boundary conditions.
 - Mass matrix, Coriolis terms, and gravity torques.
-- Forward- and inverse-dynamics consistency.
+- Forward/inverse-dynamics consistency.
 - Energy conservation in torque-free simulation.
-- Invalid project-data rejection and project round trips.
+- Rejection of invalid project data and project save/load round trips.
 - Application modes and robot-scene transformations.
 
-The accompanying testing documentation reports successful results for its listed automated checks and independent NumPy comparisons.
+### Running the tests
 
-### Run Tests
+**In the browser:** open RoboLab Web and choose **Results & Export → Run self-tests**.
 
-**In the browser**
-
-Open RoboLab Web and select `Results & Export → Run self-tests`.
-
-**Using Node.js**
+**With Node.js:**
 
 ```bash
 node tests/run_selftests.js
 ```
 
-**Independent NumPy verification**
+**Independent NumPy verification:**
 
 ```bash
 python3 tests/reference_check.py
@@ -225,41 +201,22 @@ See [`TESTING.md`](TESTING.md) for detailed results and known testing limitation
 
 ---
 
-## 🚀 Getting Started
+## Technology Stack
 
-### Option 1: Use the Live Application
+| Technology | Purpose |
+|---|---|
+| HTML5 / CSS3 | Interface structure and styling |
+| JavaScript | Robotics calculations and application logic |
+| Three.js | Interactive 3D visualisation |
+| GitHub Pages | Static hosting |
+| Node.js | Automated JavaScript tests (development only) |
+| Python / NumPy | Source generation and independent numerical verification (development only) |
 
-Open RoboLab Web directly in your browser:
-
-**[Launch RoboLab Web](https://batharva.github.io/robolab-web/)**
-
-No installation is required.
-
-### Option 2: Run Locally
-
-Clone the repository:
-
-```bash
-git clone https://github.com/batharva/robolab-web.git
-cd robolab-web
-```
-
-Open `index.html` in a modern web browser.
-
-An internet connection is required to load Three.js from the CDN.
-
-### Option 3: Deploy on GitHub Pages
-
-1. Push `index.html`, `README.md`, and the required project files to GitHub.
-2. Navigate to **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)` folder.
-5. Click **Save**.
-6. Wait for deployment and open your GitHub Pages URL.
+**Architecture:** a client-side web application. Normal deployment needs no backend and no build step; `build.py` is only a development-time helper.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 robolab-web/
@@ -279,69 +236,52 @@ robolab-web/
 
 ---
 
-## ⚠️ Limitations
+## Limitations
 
-- Only classical DH parameters are implemented; modified DH is not supported.
-- Example robot models are simplified educational representations.
-- Default mass and inertia values are estimates.
-- Dynamics do not include friction, actuator dynamics, contact forces, or joint-limit enforcement during simulation.
-- Numerical inverse kinematics may fail near singularities, joint limits, or local minima.
-- Cartesian trajectory velocity and acceleration are estimated using finite differences.
-- Workspace sampling estimates reachability; it does not prove the exact boundary.
-- Workspace analysis does not evaluate self-collision or orientation reachability.
-- Automated tests do not replace visual testing of WebGL rendering, touch interactions, mobile layouts, or accessibility.
-
-RoboLab Web is designed for education, numerical experimentation, and robotics analysis rather than safety-critical control of physical robots.
+- Only classical DH parameters are supported.
+- Example robots are simplified educational models, and default mass and inertia values are estimates.
+- Dynamics exclude friction, actuator dynamics, contact forces, and joint-limit enforcement during simulation.
+- Numerical inverse kinematics can fail near singularities, joint limits, or local minima.
+- Cartesian trajectory velocity and acceleration are estimated by finite differences.
+- Workspace sampling estimates reachability; it does not prove the exact boundary, and it does not check self-collision or orientation reachability.
+- Automated tests do not replace manual testing of WebGL rendering, touch input, mobile layouts, or accessibility.
 
 ---
 
-## 🎯 Project Goals
+## Project Goals
 
-- Make robotics mathematics easier to understand through interactive visualization.
-- Provide browser-based tools for studying robot kinematics and dynamics.
-- Connect mathematical equations with numerical results and 3D motion.
-- Help students experiment with robot configurations without installing specialized desktop software.
-- Provide transparent calculation results and meaningful failure reporting.
+- Make robotics mathematics easier to understand through interactive visualisation.
+- Provide browser-based tools for studying kinematics and dynamics without specialised desktop software.
+- Connect equations to numerical results and 3D motion.
+- Give transparent calculation output and meaningful failure reporting.
 
 ---
 
-## 🔮 Future Improvements
+## Roadmap
 
-Potential future enhancements include:
+Planned or possible future work (not yet implemented):
 
-- Modified DH convention support.
-- Additional industrial robot models.
+- Modified DH convention.
+- More industrial robot models.
 - URDF import and export.
 - Collision detection and avoidance.
-- Advanced trajectory optimization.
+- Trajectory optimisation.
 - Friction and actuator dynamics.
 - Additional inverse-kinematics algorithms.
-- Improved mobile visualization and accessibility.
-
-These are potential enhancements, not claims about currently implemented features.
+- Better mobile visualisation and accessibility.
 
 ---
 
-## 👨‍💻 Author
+## Author
 
-**Atharva Bhosale**
+**Atharva Bhosale** — Mechanical Engineering student interested in robotics, simulation, and software development.
 
-Mechanical Engineering Student | Robotics | Simulation | Software Development
-
-- **GitHub:** [@batharva](https://github.com/batharva)
-- **Project Repository:** [robolab-web](https://github.com/batharva/robolab-web)
-- **Live Demo:** [RoboLab Web](https://batharva.github.io/robolab-web/)
+- GitHub: [@batharva](https://github.com/batharva)
+- Repository: [batharva/robolab-web](https://github.com/batharva/robolab-web)
+- Live demo: [RoboLab Web](https://batharva.github.io/robolab-web/)
 
 ---
 
-## 📄 License
+## License
 
-Add a `LICENSE` file to the repository to specify the terms under which others can use, modify, and distribute this project.
-
----
-
-<p align="center">
-  <b>Explore robotics. Understand the mathematics. Visualize the motion.</b>
-  <br><br>
-  <a href="https://batharva.github.io/robolab-web/">🚀 Launch RoboLab Web</a>
-</p>
+No license has been specified yet. Until a `LICENSE` file is added to the repository, others have no explicit permission to use, modify, or distribute this project.
